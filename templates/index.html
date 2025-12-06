@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cricket Scores & Pakistan News</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta http-equiv="refresh" content="180">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <img src="{{ pakistan_flag_url }}" alt="Pakistan Flag" class="flag">
+            <h1>Live Cricket Scores & News</h1>
+        </div>
+        <p class="last-updated">Last Updated: {{ last_updated }}</p>
+    </header>
+
+    <main>
+        <section class="scores-section">
+            <h2>Live International Scores</h2>
+            <div class="scores-container">
+                {% if scores %}
+                    {% for score in scores %}
+                    <div class="score-card">
+                        <h3><a href="{{ score.link }}" target="_blank">{{ score.title }}</a></h3>
+                        <p>{{ score.description }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No live international matches at the moment.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="news-section">
+            <h2>Pakistan Cricket News</h2>
+            <div class="news-grid">
+                {% if news %}
+                    {% for article in news %}
+                    <div class="news-card">
+                        <a href="{{ article.link }}" target="_blank">
+                            <img src="{{ article.image_url }}" alt="News Image">
+                            <div class="news-content">
+                                <h3>{{ article.title }}</h3>
+                                <p class="timestamp">{{ article.published }}</p>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No news available at the moment.</p>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by ESPNcricinfo RSS Feeds</p>
+    </footer>
+
+</body>
+</html>
